@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>De Bella & Beau | Hair, Skin & Nail Salon – Malad West, Mumbai</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            playfair: ['"Playfair Display"', 'serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            rose:    { gold: '#C9956A', light: '#E8C4A8', pale: '#F5E6D8' },
+            blush:   { DEFAULT: '#F2D5D0', deep: '#D4A5A0' },
+            cream:   { DEFAULT: '#FDF8F3', warm: '#F7EFE6' },
+            champagne: '#EDD9C0',
+            mist:    '#F9F3EE',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --rose-gold: #C9956A;
+      --rose-light: #E8C4A8;
+      --rose-pale:  #F5E6D8;
+      --blush:      #F2D5D0;
+      --blush-deep: #D4A5A0;
+      --cream:      #FDF8F3;
+      --warm:       #F7EFE6;
+      --champ:      #EDD9C0;
+      --text-dark:  #3A2E28;
+      --text-mid:   #7A5C50;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--rose-gold); border-radius: 4px; }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(253,248,243,0.82);
+      border-bottom: 1px solid rgba(201,149,106,0.18);
+      transition: box-shadow .35s ease;
+    }
+    #navbar.scrolled { box-shadow: 0 4px 32px rgba(201,149,106,0.15); }
+
+    .nav-link {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      position: relative;
+      padding-bottom: 2px;
+      transition: color .25s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--rose-gold);
+      transition: width .3s ease;
+    }
+    .nav-link:hover { color: var(--rose-gold); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: linear-gradient(135deg, #C9956A, #D4A5A0);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 6px 24px rgba(201,149,106,0.35);
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,149,106,0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--rose-gold);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.8rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--rose-gold);
+      cursor: pointer;
+      transition: all .25s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: var(--rose-gold);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,149,106,0.4);
+    }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 70% at 80% 40%, rgba(242,213,208,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 60% at 15% 70%, rgba(237,217,192,0.45) 0%, transparent 55%),
+        linear-gradient(160deg, #FDF8F3 0%, #F7EFE6 40%, #F5E6D8 80%, #EDD9C0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+    }
+
+    /* petal / leaf decoration */
+    .petal {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      border: 1px solid rgba(201,149,106,0.12);
+      pointer-events: none;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.18;
+    }
+
+    .divider-rose {
+      display: inline-block;
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rose-gold), var(--blush-deep));
+      border-radius: 2px;
+      margin: 0 8px;
+      vertical-align: middle;
+    }
+
+    /* ── SERVICE CARDS ── */
+    .service-card {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(201,149,106,0.14);
+      border-radius: 20px;
+      padding: 2rem 1.6rem;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 48px rgba(201,149,106,0.22);
+      border-color: rgba(201,149,106,0.45);
+    }
+    .service-icon-wrap {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(201,149,106,0.18), rgba(242,213,208,0.4));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.5rem;
+      color: var(--rose-gold);
+      transition: background .3s;
+    }
+    .service-card:hover .service-icon-wrap {
+      background: linear-gradient(135deg, var(--rose-gold), var(--blush-deep));
+      color: #fff;
+    }
+
+    /* ── ABOUT ── */
+    .about-img-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, rgba(201,149,106,0.4), rgba(242,213,208,0.2));
+      z-index: 0;
+    }
+    .about-img-inner {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(242,213,208,0.8) 0%, transparent 55%),
+        linear-gradient(145deg, #F5E6D8 0%, #EDD9C0 60%, #E8C4A8 100%);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 420px;
+    }
+
+    /* ── REVIEW CARDS ── */
+    .review-card {
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,149,106,0.15);
+      border-radius: 20px;
+      padding: 1.8rem;
+      position: relative;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(201,149,106,0.2);
+    }
+    .review-card::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: rgba(201,149,106,0.15);
+      position: absolute;
+      top: -10px; left: 16px;
+      line-height: 1;
+    }
+
+    /* ── WHY CHOOSE ── */
+    .why-card {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(201,149,106,0.12);
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 36px rgba(201,149,106,0.22);
+    }
+
+    /* ── CTA BANNER ── */
+    #cta {
+      background:
+        radial-gradient(ellipse 70% 80% at 20% 50%, rgba(212,165,160,0.35) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 60% at 80% 30%, rgba(201,149,106,0.25) 0%, transparent 55%),
+        linear-gradient(135deg, #3A2E28 0%, #5A3E35 50%, #3A2E28 100%);
+    }
+
+    /* ── CONTACT ── */
+    .contact-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(201,149,106,0.18);
+      border-radius: 18px;
+      padding: 1.6rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: box-shadow .3s;
+    }
+    .contact-card:hover { box-shadow: 0 8px 28px rgba(201,149,106,0.18); }
+
+    .map-placeholder {
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #F5E6D8, #EDD9C0);
+      border: 1px solid rgba(201,149,106,0.2);
+      min-height: 300px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── FLOATING WA ── */
+    #wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 999;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      transition: transform .3s, box-shadow .3s;
+      text-decoration: none;
+      animation: pulse-wa 2.5s infinite;
+    }
+    #wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.6);
+      animation: none;
+    }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50%        { box-shadow: 0 6px 36px rgba(37,211,102,0.7); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(180deg, #2E2420 0%, #221A17 100%);
+    }
+    .footer-link {
+      font-size: 0.82rem;
+      color: rgba(237,217,192,0.6);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-link:hover { color: var(--champ); }
+
+    /* ── MISC ANIMATIONS ── */
+    @keyframes float-y {
+      0%, 100% { transform: translateY(0px); }
+      50%        { transform: translateY(-14px); }
+    }
+    .float-anim { animation: float-y 5s ease-in-out infinite; }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .spin-slow { animation: spin-slow 22s linear infinite; }
+
+    @keyframes hero-fade-up {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-anim-1 { animation: hero-fade-up .9s ease both .1s; }
+    .hero-anim-2 { animation: hero-fade-up .9s ease both .35s; }
+    .hero-anim-3 { animation: hero-fade-up .9s ease both .6s; }
+    .hero-anim-4 { animation: hero-fade-up .9s ease both .85s; }
+
+    /* mobile nav */
+    #mobile-menu { transition: max-height .4s ease, opacity .35s ease; max-height: 0; overflow: hidden; opacity: 0; }
+    #mobile-menu.open  { max-height: 420px; opacity: 1; }
+
+    /* section bg alternation */
+    .section-alt { background: linear-gradient(180deg, #F7EFE6 0%, #FDF8F3 100%); }
+  </style>
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════
+     FLOATING WHATSAPP
+════════════════════════════════════ -->
+<a id="wa-float" href="https://wa.me/919820422003?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20De%20Bella%20%26%20Beau%20Salon" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp text-white text-2xl"></i>
+</a>
+
+<!-- ════════════════════════════════════
+     NAVBAR
+════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 lg:px-16 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#home" class="flex flex-col leading-none">
+      <span class="font-playfair text-xl font-700 tracking-tight" style="color:var(--text-dark)">De Bella <span style="color:var(--rose-gold)">&amp;</span> Beau</span>
+      <span class="font-poppins text-[0.6rem] tracking-[0.22em] uppercase mt-0.5" style="color:var(--text-mid)">Hair · Skin · Nail</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#home"     class="nav-link">Home</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#about"    class="nav-link">About</a>
+      <a href="#reviews"  class="nav-link">Reviews</a>
+      <a href="#contact"  class="nav-link">Contact</a>
+    </div>
+
+    <!-- CTA -->
+    <a href="https://wa.me/919820422003?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener" class="btn-primary hidden md:inline-block text-sm">
+      <i class="fab fa-whatsapp mr-1"></i> Book Appointment
+    </a>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Toggle menu">
+      <span class="block w-6 h-0.5 rounded" style="background:var(--rose-gold)"></span>
+      <span class="block w-6 h-0.5 rounded" style="background:var(--rose-gold)"></span>
+      <span class="block w-4 h-0.5 rounded" style="background:var(--rose-gold)"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden mt-3 rounded-2xl overflow-hidden" style="background:rgba(253,248,243,0.97); border:1px solid rgba(201,149,106,0.15);">
+    <div class="flex flex-col px-6 py-4 gap-4">
+      <a href="#home"     class="nav-link" onclick="closeMob()">Home</a>
+      <a href="#services" class="nav-link" onclick="closeMob()">Services</a>
+      <a href="#about"    class="nav-link" onclick="closeMob()">About</a>
+      <a href="#reviews"  class="nav-link" onclick="closeMob()">Reviews</a>
+      <a href="#contact"  class="nav-link" onclick="closeMob()">Contact</a>
+      <a href="https://wa.me/919820422003?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" class="btn-primary text-center mt-1">
+        <i class="fab fa-whatsapp mr-1"></i> Book Appointment
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section id="home" class="relative flex items-center pt-24 pb-0 min-h-screen">
+
+  <!-- Orbs -->
+  <div class="hero-orb" style="width:520px;height:520px;background:radial-gradient(circle,rgba(242,213,208,0.55) 0%,transparent 70%);top:-80px;right:-120px;"></div>
+  <div class="hero-orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(237,217,192,0.45) 0%,transparent 70%);bottom:0;left:-100px;"></div>
+
+  <!-- Geometric petals -->
+  <div class="petal spin-slow" style="top:60px;right:8%;opacity:.55;"></div>
+  <div class="petal" style="bottom:10%;right:15%;width:200px;height:200px;opacity:.35;animation:spin-slow 30s linear infinite reverse;"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-16 w-full grid lg:grid-cols-2 gap-12 items-center py-20">
+
+    <!-- Left copy -->
+    <div>
+      <span class="hero-anim-1 section-tag inline-block mb-4">
+        <span class="divider-rose"></span> Mumbai's Premium Salon <span class="divider-rose"></span>
+      </span>
+
+      <h1 class="hero-anim-2 font-playfair text-5xl md:text-6xl lg:text-7xl font-600 leading-tight mb-5" style="color:var(--text-dark)">
+        Where Beauty<br>
+        Meets <em class="italic" style="color:var(--rose-gold)">Luxury</em>
+      </h1>
+
+      <p class="hero-anim-3 font-poppins text-base md:text-lg max-w-lg mb-8 leading-relaxed" style="color:var(--text-mid)">
+        Experience transformative beauty rituals crafted by expert stylists at Malad's most-loved salon. Your glow, our obsession.
+      </p>
+
+      <div class="hero-anim-4 flex flex-wrap gap-4 items-center mb-10">
+        <a href="https://wa.me/919820422003?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener" class="btn-primary">
+          <i class="fab fa-whatsapp mr-2"></i>Book Appointment
+        </a>
+        <a href="#services" class="btn-outline">View Services</a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-anim-4 flex flex-wrap gap-8">
+        <div>
+          <p class="font-playfair text-3xl font-600" style="color:var(--rose-gold)">4.8 ★</p>
+          <p class="font-poppins text-xs" style="color:var(--text-mid)">866 Google Reviews</p>
+        </div>
+        <div style="width:1px;background:rgba(201,149,106,0.25)"></div>
+        <div>
+          <p class="font-playfair text-3xl font-600" style="color:var(--rose-gold)">10+</p>
+          <p class="font-poppins text-xs" style="color:var(--text-mid)">Years of Excellence</p>
+        </div>
+        <div style="width:1px;background:rgba(201,149,106,0.25)"></div>
+        <div>
+          <p class="font-playfair text-3xl font-600" style="color:var(--rose-gold)">5K+</p>
+          <p class="font-poppins text-xs" style="color:var(--text-mid)">Happy Clients</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right visual -->
+    <div class="relative flex items-center justify-center float-anim">
+      <!-- Main circle card -->
+      <div class="relative w-72 h-72 md:w-96 md:h-96 rounded-full" style="background:linear-gradient(145deg,#F5E6D8,#EDD9C0,#E8C4A8); box-shadow:0 24px 72px rgba(201,149,106,0.3);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-10">
+          <i class="fas fa-spa text-5xl md:text-6xl mb-4" style="color:var(--rose-gold);opacity:.8"></i>
+          <p class="font-playfair text-xl md:text-2xl font-600 italic" style="color:var(--text-dark)">Premium Beauty<br>Experience</p>
+          <p class="font-poppins text-xs mt-2 tracking-widest uppercase" style="color:var(--text-mid)">Est. Malad West</p>
+        </div>
+      </div>
+
+      <!-- Floating badge 1 -->
+      <div class="absolute -top-4 -left-4 md:top-6 md:-left-10 bg-white rounded-2xl px-4 py-3 shadow-lg" style="border:1px solid rgba(201,149,106,0.2)">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#C9956A,#D4A5A0)">
+            <i class="fas fa-star text-white text-xs"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">4.8 / 5.0</p>
+            <p class="font-poppins text-[0.65rem]" style="color:var(--text-mid)">866 Reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating badge 2 -->
+      <div class="absolute -bottom-4 -right-4 md:bottom-8 md:-right-10 bg-white rounded-2xl px-4 py-3 shadow-lg" style="border:1px solid rgba(201,149,106,0.2)">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#25D366,#128C7E)">
+            <i class="fab fa-whatsapp text-white text-sm"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">Book Now</p>
+            <p class="font-poppins text-[0.65rem]" style="color:var(--text-mid)">Instant Confirmation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave bottom -->
+  <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:60px">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F7EFE6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     SERVICES
+════════════════════════════════════ -->
+<section id="services" class="section-alt py-24 px-6 lg:px-16">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-tag"><span class="divider-rose"></span> Our Expertise <span class="divider-rose"></span></span>
+      <h2 class="section-title mt-2">Signature Services</h2>
+      <p class="font-poppins text-sm mt-4 max-w-xl mx-auto leading-relaxed" style="color:var(--text-mid)">
+        From transformative hair care to flawless skin treatments — every service is a luxurious ritual designed just for you.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon-wrap"><i class="fas fa-cut"></i></div>
+        <h3 class="font-playfair text-xl font-600 mb-2" style="color:var(--text-dark)">Hair Styling</h3>
+        <p class="font-poppins text-sm leading-relaxed" style="color:var(--text-mid)">Precision cuts, blowouts, keratin treatments & more. Our expert stylists tailor every look to suit your unique personality.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="service-icon-wrap"><i class="fas fa-palette"></i></div>
+        <h3 class="font-playfair text-xl font-600 mb-2" style="color:var(--text-dark)">Hair Coloring</h3>
+        <p class="font-poppins text-sm leading-relaxed" style="color:var(--text-mid)">Balayage, highlights, global colour & vivid hues using premium colour brands that protect your hair's health and shine.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="service-icon-wrap"><i class="fas fa-leaf"></i></div>
+        <h3 class="font-playfair text-xl font-600 mb-2" style="color:var(--text-dark)">Facial & Skin Care</h3>
+        <p class="font-poppins text-sm leading-relaxed" style="color:var(--text-mid)">Rejuvenating facials, clean-ups & skin therapies using clinically-proven products for radiant, healthy skin.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon-wrap"><i class="fas fa-hand-sparkles"></i></div>
+        <h3 class="font-playfair text-xl font-600 mb-2" style="color:var(--text-dark)">Nail Art</h3>
+        <p class="font-poppins text-sm leading-relaxed" style="color:var(--text-mid)">Gel extensions, acrylic nails, intricate nail art designs & express manicures — beautiful nails, every time.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="service-icon-wrap"><i class="fas fa-magic"></i></div>
+        <h3 class="font-playfair text-xl font-600 mb-2" style="color:var(--text-dark)">Threading & Grooming</h3>
+        <p class="font-poppins text-sm leading-relaxed" style="color:var(--text-mid)">Precise eyebrow threading, upper-lip & full-face grooming services for a clean, sculpted look.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="service-icon-wrap"><i class="fas fa-crown"></i></div>
+        <h3 class="font-playfair text-xl font-600 mb-2" style="color:var(--text-dark)">Bridal Makeover</h3>
+        <p class="font-poppins text-sm leading-relaxed" style="color:var(--text-mid)">Head-to-toe bridal transformation. Makeup, hair, skin prep & nail artistry — your dream look for your special day.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     ABOUT
+════════════════════════════════════ -->
+<section id="about" class="py-24 px-6 lg:px-16" style="background:var(--cream)">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Image left -->
+    <div class="about-img-wrap" data-aos="fade-right">
+      <div class="about-img-inner flex flex-col items-center justify-center gap-5 p-10">
+        <div class="w-28 h-28 rounded-full flex items-center justify-center shadow-xl" style="background:linear-gradient(135deg,#C9956A,#D4A5A0)">
+          <i class="fas fa-spa text-4xl text-white"></i>
+        </div>
+        <p class="font-playfair text-2xl text-center italic" style="color:var(--text-dark)">"Your Transformation<br>Starts Here"</p>
+        <div class="flex gap-3 mt-2">
+          <span class="px-4 py-1.5 rounded-full text-xs font-poppins font-500 tracking-wide" style="background:rgba(201,149,106,0.18);color:var(--rose-gold)">Hair</span>
+          <span class="px-4 py-1.5 rounded-full text-xs font-poppins font-500 tracking-wide" style="background:rgba(201,149,106,0.18);color:var(--rose-gold)">Skin</span>
+          <span class="px-4 py-1.5 rounded-full text-xs font-poppins font-500 tracking-wide" style="background:rgba(201,149,106,0.18);color:var(--rose-gold)">Nails</span>
+        </div>
+        <!-- Location badge -->
+        <div class="mt-4 flex items-center gap-2 px-4 py-2 rounded-2xl" style="background:rgba(255,255,255,0.7);border:1px solid rgba(201,149,106,0.2)">
+          <i class="fas fa-map-marker-alt" style="color:var(--rose-gold)"></i>
+          <span class="font-poppins text-xs" style="color:var(--text-mid)">Near Inorbit Mall & Mindspace, Malad West</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text right -->
+    <div data-aos="fade-left">
+      <span class="section-tag"><span class="divider-rose"></span> Our Story <span class="divider-rose"></span></span>
+      <h2 class="section-title mt-2 mb-6">A Sanctuary of<br><em class="italic" style="color:var(--rose-gold)">Beauty & Elegance</em></h2>
+
+      <p class="font-poppins text-sm leading-relaxed mb-5" style="color:var(--text-mid)">
+        Nestled in the heart of Malad West, De Bella & Beau is more than a salon — it's your personal retreat from the everyday. Founded on a passion for transformative beauty, we blend artistry with science to bring out the best in every client who walks through our doors.
+      </p>
+      <p class="font-poppins text-sm leading-relaxed mb-8" style="color:var(--text-mid)">
+        Our team of professional stylists and beauty experts are trained in the latest techniques and backed by premium, internationally-sourced products. We believe beauty is personal — which is why every visit begins with a consultation tailored entirely to you.
+      </p>
+
+      <!-- Features list -->
+      <ul class="grid grid-cols-2 gap-4">
+        <li class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(201,149,106,0.15)">
+            <i class="fas fa-user-tie text-sm" style="color:var(--rose-gold)"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">Professional Stylists</p>
+            <p class="font-poppins text-xs mt-0.5" style="color:var(--text-mid)">Trained & certified experts</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(201,149,106,0.15)">
+            <i class="fas fa-gem text-sm" style="color:var(--rose-gold)"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">Premium Products</p>
+            <p class="font-poppins text-xs mt-0.5" style="color:var(--text-mid)">International quality brands</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(201,149,106,0.15)">
+            <i class="fas fa-couch text-sm" style="color:var(--rose-gold)"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">Relaxing Ambience</p>
+            <p class="font-poppins text-xs mt-0.5" style="color:var(--text-mid)">Calm, luxurious interiors</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(201,149,106,0.15)">
+            <i class="fas fa-heart text-sm" style="color:var(--rose-gold)"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">Personalised Care</p>
+            <p class="font-poppins text-xs mt-0.5" style="color:var(--text-mid)">Tailored to every client</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="mt-10">
+        <a href="https://wa.me/919820422003?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener" class="btn-primary">
+          <i class="fab fa-whatsapp mr-2"></i>Book Your Visit
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     REVIEWS
+════════════════════════════════════ -->
+<section id="reviews" class="section-alt py-24 px-6 lg:px-16">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-tag"><span class="divider-rose"></span> Client Love <span class="divider-rose"></span></span>
+      <h2 class="section-title mt-2">What Our Clients Say</h2>
+      <div class="flex items-center justify-center gap-2 mt-4">
+        <div class="flex text-yellow-400 text-lg">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <span class="font-poppins text-sm font-600" style="color:var(--text-dark)">4.8</span>
+        <span class="font-poppins text-sm" style="color:var(--text-mid)">— 866 Google Reviews</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7">
+
+      <div class="review-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="flex text-yellow-400 text-sm mb-4">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="font-poppins text-sm leading-relaxed mb-6" style="color:var(--text-mid)">
+          Nice hair service received, staff is supportive and the environment is very good. Highly recommend visiting!
+        </p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-playfair font-600 text-white" style="background:linear-gradient(135deg,#C9956A,#D4A5A0)">M</div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">Manpreet Singh</p>
+            <p class="font-poppins text-xs" style="color:var(--text-mid)">Google Review</p>
+          </div>
+          <i class="fab fa-google ml-auto text-sm" style="color:#4285F4;opacity:.7"></i>
+        </div>
+      </div>
+
+      <div class="review-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="flex text-yellow-400 text-sm mb-4">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="font-poppins text-sm leading-relaxed mb-6" style="color:var(--text-mid)">
+          Services opted: Threading & cleanup. A happy customer sending smiles! Loved the experience and will definitely return.
+        </p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-playfair font-600 text-white" style="background:linear-gradient(135deg,#D4A5A0,#C9956A)">N</div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">Nupur Gulati</p>
+            <p class="font-poppins text-xs" style="color:var(--text-mid)">Google Review</p>
+          </div>
+          <i class="fab fa-google ml-auto text-sm" style="color:#4285F4;opacity:.7"></i>
+        </div>
+      </div>
+
+      <div class="review-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="flex text-yellow-400 text-sm mb-4">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="font-poppins text-sm leading-relaxed mb-6" style="color:var(--text-mid)">
+          The place has a great ambience, vibe and a truly welcoming atmosphere. The team is very professional and attentive.
+        </p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-playfair font-600 text-white" style="background:linear-gradient(135deg,#EDD9C0,#C9956A)">C</div>
+          <div>
+            <p class="font-poppins font-600 text-sm" style="color:var(--text-dark)">Chirag Mehta</p>
+            <p class="font-poppins text-xs" style="color:var(--text-mid)">Google Review</p>
+          </div>
+          <i class="fab fa-google ml-auto text-sm" style="color:#4285F4;opacity:.7"></i>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════ -->
+<section class="py-24 px-6 lg:px-16" style="background:var(--cream)">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-tag"><span class="divider-rose"></span> Our Promise <span class="divider-rose"></span></span>
+      <h2 class="section-title mt-2">Why Choose<br><em class="italic" style="color:var(--rose-gold)">De Bella & Beau?</em></h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="why-card" data-aos="zoom-in" data-aos-delay="0">
+        <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,rgba(201,149,106,0.2),rgba(242,213,208,0.4))">
+          <i class="fas fa-user-graduate text-2xl" style="color:var(--rose-gold)"></i>
+        </div>
+        <h3 class="font-playfair text-lg font-600 mb-2" style="color:var(--text-dark)">Expert Stylists</h3>
+        <p class="font-poppins text-xs leading-relaxed" style="color:var(--text-mid)">Certified professionals with years of industry training and a passion for craft.</p>
+      </div>
+
+      <div class="why-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,rgba(201,149,106,0.2),rgba(242,213,208,0.4))">
+          <i class="fas fa-gem text-2xl" style="color:var(--rose-gold)"></i>
+        </div>
+        <h3 class="font-playfair text-lg font-600 mb-2" style="color:var(--text-dark)">Premium Products</h3>
+        <p class="font-poppins text-xs leading-relaxed" style="color:var(--text-mid)">We use only top-tier, internationally acclaimed beauty products for every treatment.</p>
+      </div>
+
+      <div class="why-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,rgba(201,149,106,0.2),rgba(242,213,208,0.4))">
+          <i class="fas fa-shield-alt text-2xl" style="color:var(--rose-gold)"></i>
+        </div>
+        <h3 class="font-playfair text-lg font-600 mb-2" style="color:var(--text-dark)">Hygienic Environment</h3>
+        <p class="font-poppins text-xs leading-relaxed" style="color:var(--text-mid)">Strict cleanliness standards ensure a safe, healthy, and comfortable salon environment.</p>
+      </div>
+
+      <div class="why-card" data-aos="zoom-in" data-aos-delay="300">
+        <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,rgba(201,149,106,0.2),rgba(242,213,208,0.4))">
+          <i class="fas fa-heart text-2xl" style="color:var(--rose-gold)"></i>
+        </div>
+        <h3 class="font-playfair text-lg font-600 mb-2" style="color:var(--text-dark)">Personalised Care</h3>
+        <p class="font-poppins text-xs leading-relaxed" style="color:var(--text-mid)">Every treatment begins with a consultation because your beauty goals are uniquely yours.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════ -->
+<section id="cta" class="py-24 px-6 lg:px-16 relative overflow-hidden">
+  <!-- Decorative blobs -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div style="position:absolute;width:350px;height:350px;border-radius:50%;background:rgba(201,149,106,0.12);filter:blur(60px);top:-80px;left:-80px;"></div>
+    <div style="position:absolute;width:250px;height:250px;border-radius:50%;background:rgba(212,165,160,0.12);filter:blur(50px);bottom:-40px;right:5%;"></div>
+  </div>
+
+  <div class="max-w-3xl mx-auto text-center relative z-10" data-aos="fade-up">
+    <span class="section-tag" style="color:rgba(237,217,192,0.8)"><span class="divider-rose"></span> Book Today <span class="divider-rose"></span></span>
+    <h2 class="font-playfair text-4xl md:text-5xl font-600 mt-3 mb-5 leading-tight" style="color:#FDF8F3">
+      Ready for Your<br><em class="italic" style="color:var(--champ)">Beauty Transformation?</em>
+    </h2>
+    <p class="font-poppins text-sm md:text-base mb-8 leading-relaxed" style="color:rgba(237,217,192,0.7)">
+      Step into a world of luxury and let our expert team craft your perfect look. Walk in, or book instantly on WhatsApp — we can't wait to meet you.
+    </p>
+    <a href="https://wa.me/919820422003?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20De%20Bella%20%26%20Beau%20Salon" target="_blank" rel="noopener" class="btn-primary text-base px-8 py-4">
+      <i class="fab fa-whatsapp mr-2 text-lg"></i>Book Appointment on WhatsApp
+    </a>
+
+    <div class="flex items-center justify-center gap-6 mt-10 flex-wrap">
+      <div class="flex items-center gap-2">
+        <i class="fas fa-map-marker-alt" style="color:var(--champ)"></i>
+        <span class="font-poppins text-xs" style="color:rgba(237,217,192,0.65)">Malad West, Mumbai</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <i class="fas fa-phone" style="color:var(--champ)"></i>
+        <span class="font-poppins text-xs" style="color:rgba(237,217,192,0.65)">+91 98204 22003</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <i class="fas fa-clock" style="color:var(--champ)"></i>
+        <span class="font-poppins text-xs" style="color:rgba(237,217,192,0.65)">Open till 9:30 PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     CONTACT
+════════════════════════════════════ -->
+<section id="contact" class="section-alt py-24 px-6 lg:px-16">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-tag"><span class="divider-rose"></span> Find Us <span class="divider-rose"></span></span>
+      <h2 class="section-title mt-2">Visit the Salon</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Left info -->
+      <div class="flex flex-col gap-5" data-aos="fade-right">
+
+        <div class="contact-card">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(201,149,106,0.2),rgba(242,213,208,0.4))">
+            <i class="fas fa-map-marker-alt text-lg" style="color:var(--rose-gold)"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm mb-1" style="color:var(--text-dark)">Our Address</p>
+            <p class="font-poppins text-sm leading-relaxed" style="color:var(--text-mid)">Malad, Sunder Nagar, Malad West,<br>Mumbai, Maharashtra 400064</p>
+            <p class="font-poppins text-xs mt-1" style="color:var(--rose-gold)">Near Inorbit Mall &amp; Mindspace</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(201,149,106,0.2),rgba(242,213,208,0.4))">
+            <i class="fas fa-phone-alt text-lg" style="color:var(--rose-gold)"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm mb-1" style="color:var(--text-dark)">Phone</p>
+            <a href="tel:+919820422003" class="font-poppins text-sm" style="color:var(--text-mid)">+91 98204 22003</a>
+            <p class="font-poppins text-xs mt-0.5" style="color:var(--text-mid)">Call or WhatsApp us anytime</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(201,149,106,0.2),rgba(242,213,208,0.4))">
+            <i class="fas fa-clock text-lg" style="color:var(--rose-gold)"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm mb-1" style="color:var(--text-dark)">Working Hours</p>
+            <p class="font-poppins text-sm" style="color:var(--text-mid)">Mon – Sun · Open till <strong>9:30 PM</strong></p>
+            <p class="font-poppins text-xs mt-0.5" style="color:#22c55e;font-weight:600">● Open Now</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(37,211,102,0.2),rgba(18,140,126,0.2))">
+            <i class="fab fa-whatsapp text-lg" style="color:#25D366"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-600 text-sm mb-1" style="color:var(--text-dark)">Book via WhatsApp</p>
+            <a href="https://wa.me/919820422003?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener" class="font-poppins text-sm" style="color:#25D366">wa.me/919820422003</a>
+            <p class="font-poppins text-xs mt-0.5" style="color:var(--text-mid)">Instant booking confirmation</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right map placeholder -->
+      <div data-aos="fade-left">
+        <div class="map-placeholder">
+          <div class="text-center p-10">
+            <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style="background:linear-gradient(135deg,#C9956A,#D4A5A0)">
+              <i class="fas fa-map-marked-alt text-3xl text-white"></i>
+            </div>
+            <p class="font-playfair text-xl font-600 italic mb-2" style="color:var(--text-dark)">De Bella & Beau Salon</p>
+            <p class="font-poppins text-sm mb-1" style="color:var(--text-mid)">Sunder Nagar, Malad West, Mumbai</p>
+            <p class="font-poppins text-xs mb-5" style="color:var(--text-mid)">Near Inorbit Mall &amp; Mindspace</p>
+            <a href="https://maps.google.com/?q=De+Bella+Beau+Hair+Skin+Nail+Salon+Malad+West+Mumbai" target="_blank" rel="noopener" class="btn-primary text-xs py-2 px-5">
+              <i class="fas fa-directions mr-1"></i> Get Directions
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer class="py-14 px-6 lg:px-16">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid md:grid-cols-3 gap-12 mb-10">
+
+      <!-- Brand -->
+      <div>
+        <div class="mb-4">
+          <p class="font-playfair text-2xl font-600 tracking-tight" style="color:#EDD9C0">De Bella <span style="color:var(--rose-gold)">&amp;</span> Beau</p>
+          <p class="font-poppins text-[0.6rem] tracking-[0.22em] uppercase mt-0.5" style="color:rgba(237,217,192,0.5)">Hair · Skin · Nail</p>
+        </div>
+        <p class="font-poppins text-xs leading-relaxed mb-5" style="color:rgba(237,217,192,0.5)">
+          Malad West's premier beauty destination. Where luxury meets expertise, and every client leaves feeling extraordinary.
+        </p>
+        <!-- Social -->
+        <div class="flex gap-3">
+          <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:scale-110" style="background:rgba(237,217,192,0.1);color:rgba(237,217,192,0.7)">
+            <i class="fab fa-instagram text-sm"></i>
+          </a>
+          <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:scale-110" style="background:rgba(237,217,192,0.1);color:rgba(237,217,192,0.7)">
+            <i class="fab fa-facebook-f text-sm"></i>
+          </a>
+          <a href="https://wa.me/919820422003" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:scale-110" style="background:rgba(237,217,192,0.1);color:rgba(237,217,192,0.7)">
+            <i class="fab fa-whatsapp text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <p class="font-poppins font-600 text-xs tracking-widest uppercase mb-5" style="color:rgba(237,217,192,0.5)">Quick Links</p>
+        <ul class="flex flex-col gap-3">
+          <li><a href="#home"     class="footer-link hover:pl-1 transition-all">Home</a></li>
+          <li><a href="#services" class="footer-link hover:pl-1 transition-all">Services</a></li>
+          <li><a href="#about"    class="footer-link hover:pl-1 transition-all">About Us</a></li>
+          <li><a href="#reviews"  class="footer-link hover:pl-1 transition-all">Client Reviews</a></li>
+          <li><a href="#contact"  class="footer-link hover:pl-1 transition-all">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact snippet -->
+      <div>
+        <p class="font-poppins font-600 text-xs tracking-widest uppercase mb-5" style="color:rgba(237,217,192,0.5)">Get In Touch</p>
+        <ul class="flex flex-col gap-3">
+          <li class="flex items-start gap-2">
+            <i class="fas fa-map-marker-alt text-xs mt-1" style="color:var(--rose-gold)"></i>
+            <span class="font-poppins text-xs leading-relaxed" style="color:rgba(237,217,192,0.55)">Sunder Nagar, Malad West,<br>Mumbai 400064</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fas fa-phone-alt text-xs" style="color:var(--rose-gold)"></i>
+            <a href="tel:+919820422003" class="font-poppins text-xs" style="color:rgba(237,217,192,0.55)">+91 98204 22003</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fas fa-clock text-xs" style="color:var(--rose-gold)"></i>
+            <span class="font-poppins text-xs" style="color:rgba(237,217,192,0.55)">Open · Closes 9:30 PM</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div style="height:1px;background:rgba(237,217,192,0.1);margin-bottom:1.5rem;"></div>
+
+    <!-- Bottom bar -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center">
+      <p class="font-poppins text-xs" style="color:rgba(237,217,192,0.35)">© 2025 De Bella &amp; Beau. All rights reserved.</p>
+      <p class="font-playfair text-sm italic" style="color:rgba(237,217,192,0.35)">"Beauty is not in the face; beauty is a light in the heart."</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+  // AOS init
+  AOS.init({ duration: 750, once: true, offset: 80 });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMob() { mobileMenu.classList.remove('open'); }
+
+  // Active nav links on scroll
+  const sections = document.querySelectorAll('section[id], nav');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.style.color = 'var(--rose-gold)';
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
